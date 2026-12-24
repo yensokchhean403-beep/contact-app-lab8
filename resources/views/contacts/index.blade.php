@@ -1,35 +1,39 @@
 @extends('layouts.main')
 
+@section('title', 'All Contacts')
+
 @section('content')
-<main class="mx-auto max-w-6xl px-6 py-8">
-    <h1 class="text-2xl font-semibold mb-4">All Contacts</h1>
-    <table class="w-full border border-gray-200 text-left text-sm">
-        <thead class="bg-gray-100">
-            <tr>
-                <th class="p-3 border-b">#</th>
-                <th class="p-3 border-b">Name</th>
-                <th class="p-3 border-b">Gender</th>
-                <th class="p-3 border-b">Email</th>
-                <th class="p-3 border-b">Phone</th>
-                <th class="p-3 border-b">Company</th>
-                <th class="p-3 border-b">Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach($data as $key => $contact)
-            <tr>
-                <td class="p-3 border-b">{{ $key }}</td>
-                <td class="p-3 border-b">{{ $contact['name'] }}</td>
-                <td class="p-3 border-b">{{ $contact['gender'] }}</td>
-                <td class="p-3 border-b">{{ $contact['email'] }}</td>
-                <td class="p-3 border-b">{{ $contact['phone'] }}</td>
-                <td class="p-3 border-b">{{ $contact['company'] }}</td>
-                <td class="p-3 border-b">
-                    <a href="{{ route('contacts.show', ['id' => $key]) }}" class="text-cyan-700 underline">Show</a>
-                </td>
-            </tr>
-            @endforeach
-        </tbody>
-    </table>
-</main>
+    <main class="mx-auto max-w-6xl px-6 py-8">
+        <div class="mb-6 flex items-center justify-between">
+            <h1 class="text-2xl font-semibold">All Contacts</h1>
+            <a href="{{ route('contacts.create') }}" class="rounded bg-green-700 px-4 py-2 text-sm text-white hover:bg-green-800">
+                Add New Contact
+            </a>
+        </div>
+
+        <div class="rounded border border-gray-200 bg-white">
+            <div class="p-5">
+                @include('contacts._company-filter')
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-gray-100 text-gray-700">
+                            <tr>
+                                <th class="border-b p-3">#</th>
+                                <th class="border-b p-3">Name</th>
+                                <th class="border-b p-3">Gender</th>
+                                <th class="border-b p-3">Email</th>
+                                <th class="border-b p-3">Phone</th>
+                                <th class="border-b p-3">Company</th>
+                                <th class="border-b p-3">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @each('contacts._contact', $data, 'contact', 'contacts._empty')
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
 @endsection
